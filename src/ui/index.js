@@ -7,3 +7,4 @@ export { VideoStageView } from './VideoStageView.js';
 export { ToastView } from './ToastView.js';
 export { BackGuard } from './BackGuard.js';
 export { SettingsView } from './SettingsView.js';
+export { ExploreView } from './ExploreView.js';

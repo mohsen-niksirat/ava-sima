@@ -171,4 +171,50 @@ export class StorageService {
   setWakeLockEnabled(enabled) {
     this._set('wake_lock_enabled', Boolean(enabled));
   }
+
+  /** @returns {string[]} */
+  getExploreChannelIds() {
+    const ids = this._get('explore_added_channels', []);
+    return Array.isArray(ids) ? ids : [];
+  }
+
+  /**
+   * @param {string} channelId
+   * @returns {boolean}
+   */
+  isExploreChannelAdded(channelId) {
+    return this.getExploreChannelIds().includes(channelId);
+  }
+
+  /** @param {string} channelId */
+  addExploreChannel(channelId) {
+    const ids = new Set(this.getExploreChannelIds());
+    ids.add(channelId);
+    this._set('explore_added_channels', Array.from(ids));
+  }
+
+  /** @param {string} channelId */
+  removeExploreChannel(channelId) {
+    const ids = new Set(this.getExploreChannelIds());
+    ids.delete(channelId);
+    this._set('explore_added_channels', Array.from(ids));
+  }
+
+  /**
+   * @param {string} channelId
+   * @returns {boolean} New added state
+   */
+  toggleExploreChannel(channelId) {
+    const ids = new Set(this.getExploreChannelIds());
+    let added;
+    if (ids.has(channelId)) {
+      ids.delete(channelId);
+      added = false;
+    } else {
+      ids.add(channelId);
+      added = true;
+    }
+    this._set('explore_added_channels', Array.from(ids));
+    return added;
+  }
 }

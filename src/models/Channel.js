@@ -32,6 +32,7 @@ export class Channel {
     websiteUrl = '',
     isLive = true,
     language = 'fa',
+    origin = 'international',
   }) {
     if (!id || !name || !mediaType) {
       throw new Error('Channel requires id, name, and mediaType.');
@@ -50,6 +51,7 @@ export class Channel {
     this.websiteUrl = websiteUrl;
     this.isLive = Boolean(isLive);
     this.language = language;
+    this.origin = origin;
   }
 
   /** @returns {string} Alias for logo */

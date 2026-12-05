@@ -6,14 +6,14 @@ export class HeaderView {
    * @param {HTMLElement} mountEl
    * @param {Object} handlers
    * @param {() => void} handlers.onToggleTheme
-   * @param {() => void} handlers.onToggleFontSize
+   * @param {() => void} handlers.onOpenExplore
    * @param {() => void} handlers.onOpenSettings
    * @param {() => void} handlers.onInstallApp
    */
-  constructor(mountEl, { onToggleTheme, onToggleFontSize, onOpenSettings, onInstallApp }) {
+  constructor(mountEl, { onToggleTheme, onOpenExplore, onOpenSettings, onInstallApp }) {
     this.mountEl = mountEl;
     this.onToggleTheme = onToggleTheme;
-    this.onToggleFontSize = onToggleFontSize;
+    this.onOpenExplore = onOpenExplore;
     this.onOpenSettings = onOpenSettings;
     this.onInstallApp = onInstallApp;
 
@@ -32,7 +32,6 @@ export class HeaderView {
     const { theme, fontSize, canInstall } = this.state;
 
     const themeLabel = theme === 'dark' ? '☀️ حالت روشن' : '🌙 حالت شب';
-    const fontLabel = fontSize === 'xlarge' ? '🔤 متن: خیلی بزرگ' : '🔤 متن: بزرگ';
 
     this.mountEl.innerHTML = `
       <div class="header-top">
@@ -52,14 +51,14 @@ export class HeaderView {
         </div>
       </div>
       <div class="header-controls">
+        <button type="button" class="header-btn header-btn--explore" data-action="open-explore" aria-label="کاوش و افزودن شبکه‌های جدید">
+          🧭 کاوش شبکه‌ها
+        </button>
         <button type="button" class="header-btn" data-action="open-settings" aria-label="باز کردن تنظیمات">
           ⚙️ تنظیمات
         </button>
         <button type="button" class="header-btn" data-action="toggle-theme" aria-label="تغییر حالت روشن یا شب">
           ${themeLabel}
-        </button>
-        <button type="button" class="header-btn" data-action="toggle-font" aria-label="تغییر اندازه نوشته‌ها">
-          ${fontLabel}
         </button>
         ${
           canInstall
@@ -72,16 +71,16 @@ export class HeaderView {
     `;
 
     this.mountEl
+      .querySelector('[data-action="open-explore"]')
+      ?.addEventListener('click', () => this.onOpenExplore?.());
+
+    this.mountEl
       .querySelector('[data-action="open-settings"]')
       ?.addEventListener('click', () => this.onOpenSettings?.());
 
     this.mountEl
       .querySelector('[data-action="toggle-theme"]')
       ?.addEventListener('click', () => this.onToggleTheme());
-
-    this.mountEl
-      .querySelector('[data-action="toggle-font"]')
-      ?.addEventListener('click', () => this.onToggleFontSize());
 
     this.mountEl
       .querySelector('[data-action="install-pwa"]')

@@ -6,6 +6,7 @@ import { VideoStageView } from './VideoStageView.js';
 import { ToastView } from './ToastView.js';
 import { BackGuard } from './BackGuard.js';
 import { SettingsView } from './SettingsView.js';
+import { ExploreView } from './ExploreView.js';
 
 /**
  * AppView — Top-level OOP UI coordinator that wires ChannelRegistry,
@@ -19,11 +20,12 @@ export class AppView {
    * @param {import('../players/PlayerController.js').PlayerController} deps.player
    * @param {import('../services/PwaManager.js').PwaManager} deps.pwa
    */
-  constructor({ registry, storage, player, pwa }) {
+  constructor({ registry, storage, player, pwa, explore }) {
     this.registry = registry;
     this.storage = storage;
     this.player = player;
     this.pwa = pwa;
+    this.explore = explore;
 
     this.activeTab = this.storage.getActiveTab() || 'radio';
     this.activeCategory = this.storage.getActiveCategory() || 'all';
@@ -33,7 +35,7 @@ export class AppView {
 
     this.header = new HeaderView(document.getElementById('app-header'), {
       onToggleTheme: () => this._handleToggleTheme(),
-      onToggleFontSize: () => this._handleToggleFontSize(),
+      onOpenExplore: () => this.exploreView.open(),
       onOpenSettings: () => this._handleOpenSettings(),
       onInstallApp: () => this._handleInstallApp(),
     });
@@ -77,9 +79,19 @@ export class AppView {
       onClose: () => this.settings.close(),
     });
 
+    this.exploreView = new ExploreView(document.getElementById('explore-mount'), {
+      onQueryChannels: (filters) => (this.explore ? this.explore.filter(filters) : []),
+      onGetCategories: () => (this.explore ? this.explore.getCatalogCategories() : []),
+      onIsAdded: (id) => (this.explore ? this.explore.isAdded(id) : false),
+      onToggleChannel: (id) => this._handleToggleExploreChannel(id),
+      onClose: () => this.exploreView.close(),
+    });
+
     this.backGuard = new BackGuard({
       player: this.player,
       toast: this.toast,
+      isExploreOpen: () => this.exploreView.isOpen,
+      onCloseExplore: () => this.exploreView.close(),
       isSettingsOpen: () => this.settings.isOpen,
       onCloseSettings: () => this.settings.close(),
     });
@@ -262,6 +274,20 @@ export class AppView {
       this.toast.show('برای نصب، از منوی مرورگر گزینه «Add to Home screen» را بزنید.');
     }
     this._renderHeader();
+  }
+
+  _handleToggleExploreChannel(channelId) {
+    if (!this.explore) return false;
+    const added = this.explore.toggleChannel(channelId);
+    const ch = this.explore.getCatalogChannels?.().find((c) => c.id === channelId);
+    if (ch) {
+      this.toast.show(
+        added
+          ? `«${ch.name}» به صفحه اصلی اضافه شد ✅`
+          : `«${ch.name}» از صفحه اصلی حذف شد`
+      );
+    }
+    return added;
   }
 
   _handleSelectMode(mode) {

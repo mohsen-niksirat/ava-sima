@@ -80,6 +80,19 @@ export class ChannelRegistry extends EventTarget {
     return this;
   }
 
+  /**
+   * Unregisters a channel by ID (e.g. when removing an Explore channel).
+   * @param {string} id
+   * @returns {boolean}
+   */
+  unregisterChannel(id) {
+    const deleted = this._channels.delete(id);
+    if (deleted) {
+      this._emitUpdate();
+    }
+    return deleted;
+  }
+
   /** @returns {Category[]} Sorted by order */
   getCategories() {
     return Array.from(this._categories.values()).sort(

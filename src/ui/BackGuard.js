@@ -14,11 +14,13 @@ export class BackGuard {
    * @param {() => void} [deps.onCloseSettings]
    * @param {number} [deps.exitWindowMs=2500]
    */
-  constructor({ player, toast, isSettingsOpen, onCloseSettings, exitWindowMs = 2500 }) {
+  constructor({ player, toast, isSettingsOpen, onCloseSettings, isExploreOpen, onCloseExplore, exitWindowMs = 2500 }) {
     this.player = player;
     this.toast = toast;
     this.isSettingsOpen = isSettingsOpen;
     this.onCloseSettings = onCloseSettings;
+    this.isExploreOpen = isExploreOpen;
+    this.onCloseExplore = onCloseExplore;
     this.exitWindowMs = exitWindowMs;
 
     this._lastBackAt = 0;
@@ -59,7 +61,14 @@ export class BackGuard {
       return;
     }
 
-    // 1.5. If Settings modal is open, close it first
+    // 1.5. If Explore modal is open, close it first
+    if (this.isExploreOpen?.()) {
+      this.onCloseExplore?.();
+      this._pushGuard();
+      return;
+    }
+
+    // 1.6. If Settings modal is open, close it first
     if (this.isSettingsOpen?.()) {
       this.onCloseSettings?.();
       this._pushGuard();

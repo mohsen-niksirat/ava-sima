@@ -1,4 +1,4 @@
-import { StorageService, ChannelRegistry, PwaManager } from './services/index.js';
+import { StorageService, ChannelRegistry, PwaManager, ExploreCatalogService } from './services/index.js';
 import { PlayerController } from './players/index.js';
 import { DEFAULT_CATEGORIES } from './data/categories.js';
 import { DEFAULT_CHANNELS } from './data/channels.js';
@@ -13,14 +13,17 @@ async function bootstrap() {
   registry.registerCategories(DEFAULT_CATEGORIES);
   registry.registerChannels(DEFAULT_CHANNELS);
 
+  const explore = new ExploreCatalogService({ storage, registry });
+  explore.syncAddedToRegistry();
+
   const player = new PlayerController({ storage });
   const pwa = new PwaManager({ swPath: './sw.js' });
 
-  const app = new AppView({ registry, storage, player, pwa });
+  const app = new AppView({ registry, storage, player, pwa, explore });
   await app.init();
 
   // Expose for debugging / future extensibility
-  window.__RADIO_APP__ = { app, registry, storage, player, pwa };
+  window.__RADIO_APP__ = { app, registry, storage, player, pwa, explore };
 }
 
 if (document.readyState === 'loading') {
