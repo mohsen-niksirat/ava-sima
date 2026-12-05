@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="28" fill="#B91C1C"/>
+  <!-- Iconic BBC 3-block [B][B][C] -->
+  <rect x="14" y="32" width="30" height="32" rx="4" fill="#FFFFFF"/>
+  <rect x="49" y="32" width="30" height="32" rx="4" fill="#FFFFFF"/>
+  <rect x="84" y="32" width="30" height="32" rx="4" fill="#FFFFFF"/>
+  <text x="29" y="57" text-anchor="middle" fill="#B91C1C" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="900">B</text>
+  <text x="64" y="57" text-anchor="middle" fill="#B91C1C" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="900">B</text>
+  <text x="99" y="57" text-anchor="middle" fill="#B91C1C" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="900">C</text>
+  <!-- فارسی subtitle -->
+  <text x="64" y="98" text-anchor="middle" fill="#FFFFFF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="26" font-weight="800">فارسی</text>
+</svg>

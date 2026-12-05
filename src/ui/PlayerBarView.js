@@ -9,12 +9,14 @@ export class PlayerBarView {
    * @param {() => void} handlers.onTogglePlay
    * @param {(delta: number) => void} handlers.onVolumeStep
    * @param {() => void} handlers.onSwitchSource
+   * @param {() => void} handlers.onClose
    */
-  constructor(mountEl, { onTogglePlay, onVolumeStep, onSwitchSource }) {
+  constructor(mountEl, { onTogglePlay, onVolumeStep, onSwitchSource, onClose }) {
     this.mountEl = mountEl;
     this.onTogglePlay = onTogglePlay;
     this.onVolumeStep = onVolumeStep;
     this.onSwitchSource = onSwitchSource;
+    this.onClose = onClose;
   }
 
   /**
@@ -47,15 +49,23 @@ export class PlayerBarView {
 
     const volPercent = Math.round(Math.max(0, Math.min(1, volume)) * 100);
     const showSwitchSource = sourceCount > 1 || isError;
+    const iconVal = channel.icon || (channel.mediaType === 'tv' ? '📺' : '📻');
+    const isImgIcon = typeof iconVal === 'string' && (iconVal.startsWith('./') || /\.(svg|png|webp|jpg)$/i.test(iconVal));
+    const iconMarkup = isImgIcon
+      ? `<img class="channel-logo channel-logo--sm" src="${iconVal}" alt="" aria-hidden="true">`
+      : `<span aria-hidden="true">${iconVal}</span>`;
 
     this.mountEl.innerHTML = `
       <div class="player-bar-inner">
         <div class="player-bar-header">
-          <div>
-            <h2 class="player-bar-title">${channel.icon || (channel.mediaType === 'tv' ? '📺' : '📻')} ${channel.name}</h2>
-            <p class="player-bar-status${isError ? ' player-bar-status--error' : ''}">
-              ${statusText}${sourceCount > 1 ? ` (منبع ${sourceIndex + 1} از ${sourceCount})` : ''}
-            </p>
+          <div class="player-bar-brand">
+            ${iconMarkup}
+            <div>
+              <h2 class="player-bar-title">${channel.name}</h2>
+              <p class="player-bar-status${isError ? ' player-bar-status--error' : ''}">
+                ${statusText}${sourceCount > 1 ? ` (منبع ${sourceIndex + 1} از ${sourceCount})` : ''}
+              </p>
+            </div>
           </div>
           <div style="font-size: var(--text-sm); font-weight: 800; color: #cbd5e1;" aria-label="میزان صدا">
             🔊 ${volPercent}٪
@@ -90,6 +100,15 @@ export class PlayerBarView {
             🔊 بیشتر
           </button>
 
+          <button
+            type="button"
+            class="player-btn player-btn--close"
+            data-action="close-player"
+            aria-label="بستن پخش‌کننده"
+          >
+            ✕ بستن
+          </button>
+
           ${
             showSwitchSource
               ? `<button
@@ -116,6 +135,10 @@ export class PlayerBarView {
     this.mountEl
       .querySelector('[data-action="vol-up"]')
       ?.addEventListener('click', () => this.onVolumeStep(0.15));
+
+    this.mountEl
+      .querySelector('[data-action="close-player"]')
+      ?.addEventListener('click', () => this.onClose?.());
 
     this.mountEl
       .querySelector('[data-action="switch-source"]')

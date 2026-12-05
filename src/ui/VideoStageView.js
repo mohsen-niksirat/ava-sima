@@ -102,7 +102,11 @@ export class VideoStageView {
     }
 
     this.mountEl.hidden = false;
-    this._titleEl.textContent = `${channel.icon || '📺'} ${channel.name}`;
+    const iconVal = channel.icon || '📺';
+    const isImgIcon = typeof iconVal === 'string' && (iconVal.startsWith('./') || /\.(svg|png|webp|jpg)$/i.test(iconVal));
+    this._titleEl.innerHTML = isImgIcon
+      ? `<img class="channel-logo channel-logo--sm" src="${iconVal}" alt="" aria-hidden="true"> <span>${channel.name}</span>`
+      : `${iconVal} ${channel.name}`;
 
     let statusText = 'در حال پخش زنده';
     if (status === 'loading') statusText = '⏳ در حال اتصال به تصویر...';

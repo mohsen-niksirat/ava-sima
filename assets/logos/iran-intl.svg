@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Iconic geometric broadcast globe/diamond mark -->
+  <polygon points="64,20 88,44 64,68 40,44" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="64" cy="44" r="8" fill="#FDE047"/>
+  <!-- Bold clean lettering -->
+  <text x="64" y="96" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" letter-spacing="1">IRAN INTL</text>
+  <rect x="28" y="106" width="72" height="5" rx="2.5" fill="#FDE047"/>
+</svg>

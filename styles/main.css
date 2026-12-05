@@ -350,6 +350,39 @@ button:active {
   color: #ffffff;
   flex-shrink: 0;
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.channel-badge--logo {
+  padding: 0;
+  background-color: transparent !important;
+}
+
+.channel-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+.channel-logo--sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.player-bar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.video-stage-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .channel-info {
@@ -485,8 +518,19 @@ button:active {
 
 .player-bar-controls {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-xs);
+}
+
+@media (min-width: 640px) {
+  .player-bar-controls {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+
+.player-btn--close {
+  background-color: #991b1b;
+  border-color: #fca5a5;
 }
 
 .player-btn {

@@ -14,7 +14,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'ایران اینترنشنال',
     description: 'پخش زنده صوتی ۲۴ ساعته اخبار ایران و جهان',
     categoryId: 'news',
-    logo: '🎙️',
+    logo: './assets/logos/iran-intl.svg',
     accentColor: '#E11D48',
     websiteUrl: 'https://www.iranintl.com/radio',
     sources: [
@@ -46,7 +46,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'رادیو فردا',
     description: 'اخبار لحظه‌ای، گزارش‌ها و تحلیل‌های ایران و جهان',
     categoryId: 'news',
-    logo: '📻',
+    logo: './assets/logos/radio-farda.svg',
     accentColor: '#EA580C',
     websiteUrl: 'https://www.radiofarda.com/live/audio/79',
     sources: [
@@ -71,7 +71,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'بی‌بی‌سی فارسی',
     description: 'پخش صوتی زنده اخبار و برنامه‌های بی‌بی‌سی فارسی',
     categoryId: 'news',
-    logo: '🎙️',
+    logo: './assets/logos/bbc-persian.svg',
     accentColor: '#B91C1C',
     websiteUrl: 'https://www.bbc.com/persian',
     sources: [
@@ -103,7 +103,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'صدای آمریکا',
     description: 'پخش زنده صوتی بخش فارسی صدای آمریکا (VOA)',
     categoryId: 'news',
-    logo: '📻',
+    logo: './assets/logos/voa-persian.svg',
     accentColor: '#1D4ED8',
     websiteUrl: 'https://ir.voanews.com/',
     sources: [
@@ -128,7 +128,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'رادیو زمانه',
     description: 'اخبار، پادکست و برنامه‌های مستقل فارسی (باز شدن در مرورگر)',
     categoryId: 'news',
-    logo: '🎧',
+    logo: './assets/logos/radio-zamaneh.svg',
     accentColor: '#D97706',
     websiteUrl: 'https://www.radiozamaneh.com/',
     sources: [
@@ -155,7 +155,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'ایران اینترنشنال TV',
     description: 'پخش زنده تصویری ۲۴ ساعته شبکه خبری ایران اینترنشنال',
     categoryId: 'news',
-    logo: '📺',
+    logo: './assets/logos/iran-intl.svg',
     accentColor: '#E11D48',
     websiteUrl: 'https://www.iranintl.com/live',
     sources: [
@@ -188,7 +188,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'بی‌بی‌سی TV',
     description: 'پخش زنده تصویری شبکه خبری بی‌بی‌سی فارسی',
     categoryId: 'news',
-    logo: '📺',
+    logo: './assets/logos/bbc-persian.svg',
     accentColor: '#B91C1C',
     websiteUrl: 'https://www.bbc.com/persian',
     sources: [
@@ -221,7 +221,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'صدای آمریکا TV',
     description: 'پخش زنده تصویری شبکه خبری صدای آمریکا فارسی',
     categoryId: 'news',
-    logo: '📺',
+    logo: './assets/logos/voa-persian.svg',
     accentColor: '#1D4ED8',
     websiteUrl: 'https://ir.voanews.com/live',
     sources: [
@@ -247,7 +247,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'افغانستان اینترنشنال',
     description: 'پخش زنده تصویری اخبار افغانستان، منطقه و جهان به فارسی',
     categoryId: 'news',
-    logo: '📺',
+    logo: './assets/logos/afghanistan-intl.svg',
     accentColor: '#0F766E',
     websiteUrl: 'https://www.afintl.com/live',
     sources: [
@@ -273,7 +273,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'ایران فردا TV',
     description: 'پخش زنده تصویری برنامه‌های خبری و تحلیلی ایران فردا',
     categoryId: 'news',
-    logo: '📺',
+    logo: './assets/logos/irane-farda.svg',
     accentColor: '#7C3AED',
     websiteUrl: 'https://iranefardalive.com/',
     sources: [
@@ -298,7 +298,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'یورونیوز فارسی',
     description: 'پخش زنده اخبار اروپا و جهان به فارسی (یوتیوب / سایت رسمی)',
     categoryId: 'news',
-    logo: '🌍',
+    logo: './assets/logos/euronews.svg',
     accentColor: '#0284C7',
     websiteUrl: 'https://per.euronews.com/live',
     sources: [
@@ -322,7 +322,7 @@ export const DEFAULT_CHANNELS = [
     shortName: 'دویچه‌وله فارسی',
     description: 'اخبار و برنامه‌های دویچه‌وله فارسی (یوتیوب / سایت رسمی)',
     categoryId: 'news',
-    logo: '🌐',
+    logo: './assets/logos/dw-persian.svg',
     accentColor: '#0369A1',
     websiteUrl: 'https://www.dw.com/fa-ir',
     sources: [

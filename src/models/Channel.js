@@ -52,6 +52,11 @@ export class Channel {
     this.language = language;
   }
 
+  /** @returns {string} Alias for logo */
+  get icon() {
+    return this.logo;
+  }
+
   /** @returns {MediaSource|null} */
   getPrimarySource() {
     return this.sources[0] || null;

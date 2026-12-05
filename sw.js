@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ava-sima-v2';
+const CACHE_NAME = 'ava-sima-v3';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -8,6 +8,15 @@ const APP_SHELL_ASSETS = [
   './assets/icons/icon-192.svg',
   './assets/icons/icon-512.svg',
   './assets/icons/icon-maskable.svg',
+  './assets/logos/iran-intl.svg',
+  './assets/logos/bbc-persian.svg',
+  './assets/logos/voa-persian.svg',
+  './assets/logos/radio-farda.svg',
+  './assets/logos/afghanistan-intl.svg',
+  './assets/logos/irane-farda.svg',
+  './assets/logos/euronews.svg',
+  './assets/logos/dw-persian.svg',
+  './assets/logos/radio-zamaneh.svg',
 ];
 
 const STREAM_PATTERNS = [

@@ -46,7 +46,11 @@ export class ChannelGridView {
             const isFav = favoriteIds.has(ch.id);
             const isTv = ch.mediaType === 'tv';
             const badgeColor = ch.accentColor || ch.color || (isTv ? '#0369a1' : '#047857');
-            const iconText = ch.icon || (isTv ? '📺' : '📻');
+            const iconVal = ch.icon || (isTv ? '📺' : '📻');
+            const isImgIcon = typeof iconVal === 'string' && (iconVal.startsWith('./') || /\.(svg|png|webp|jpg)$/i.test(iconVal));
+            const iconMarkup = isImgIcon
+              ? `<img class="channel-logo" src="${iconVal}" alt="${ch.name}" loading="lazy">`
+              : iconVal;
             const typeLabel = isTv ? '📺 تلویزیون' : '📻 رادیو';
 
             let statusBadge = '';
@@ -71,8 +75,8 @@ export class ChannelGridView {
                   data-id="${ch.id}"
                   aria-label="پخش ${ch.name}"
                 >
-                  <div class="channel-badge" style="background-color: ${badgeColor}" aria-hidden="true">
-                    ${iconText}
+                  <div class="channel-badge${isImgIcon ? ' channel-badge--logo' : ''}" style="background-color: ${badgeColor}" aria-hidden="true">
+                    ${iconMarkup}
                   </div>
                   <div class="channel-info">
                     <h2 class="channel-name">${ch.name}</h2>

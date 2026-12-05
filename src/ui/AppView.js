@@ -4,6 +4,7 @@ import { ChannelGridView } from './ChannelGridView.js';
 import { PlayerBarView } from './PlayerBarView.js';
 import { VideoStageView } from './VideoStageView.js';
 import { ToastView } from './ToastView.js';
+import { BackGuard } from './BackGuard.js';
 
 /**
  * AppView — Top-level OOP UI coordinator that wires ChannelRegistry,
@@ -62,6 +63,12 @@ export class AppView {
         else this.player.volumeDown(Math.abs(delta));
       },
       onSwitchSource: () => this._handleSwitchSource(),
+      onClose: () => this.player.stop(),
+    });
+
+    this.backGuard = new BackGuard({
+      player: this.player,
+      toast: this.toast,
     });
   }
 
@@ -76,6 +83,7 @@ export class AppView {
     const videoContainer = this.videoStage.getVideoContainer();
     this.player.attachVideoContainer(videoContainer);
 
+    this.backGuard.init();
     this._bindEvents();
     this.renderAll();
 
