@@ -52,6 +52,7 @@ export class AppView {
     this.channelGrid = new ChannelGridView(document.getElementById('channel-grid-mount'), {
       onSelectChannel: (channelId) => this._handleSelectChannel(channelId),
       onToggleFavorite: (channelId) => this._handleToggleFavorite(channelId),
+      onRemoveExploreChannel: (channelId) => this._handleRemoveExploreFromHome(channelId),
     });
 
     this.videoStage = new VideoStageView(document.getElementById('video-stage-mount'), {
@@ -84,6 +85,7 @@ export class AppView {
       onGetCategories: () => (this.explore ? this.explore.getCatalogCategories() : []),
       onIsAdded: (id) => (this.explore ? this.explore.isAdded(id) : false),
       onToggleChannel: (id) => this._handleToggleExploreChannel(id),
+      onPlayChannel: (channel) => this._handlePlayFromExplore(channel),
       onClose: () => this.exploreView.close(),
     });
 
@@ -276,6 +278,28 @@ export class AppView {
     this._renderHeader();
   }
 
+  _handlePlayFromExplore(channel) {
+    if (!channel) return;
+    this.player.playChannel(channel, 0);
+    if (channel.mediaType === 'tv') {
+      this.exploreView.close();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      this.toast.show(`در حال پخش «${channel.name}»... 📻`);
+    }
+  }
+
+  _handleRemoveExploreFromHome(channelId) {
+    if (!this.explore || !this.explore.isAdded(channelId)) return;
+    const ch = this.registry.getChannelById(channelId);
+    this.explore.toggleChannel(channelId);
+    this.toast.show(
+      ch
+        ? `«${ch.name}» از صفحه اصلی حذف شد (در کاوش شبکه‌ها موجود است)`
+        : 'از صفحه اصلی حذف شد (در کاوش شبکه‌ها موجود است)'
+    );
+  }
+
   _handleToggleExploreChannel(channelId) {
     if (!this.explore) return false;
     const added = this.explore.toggleChannel(channelId);
@@ -379,11 +403,14 @@ export class AppView {
       query: '',
     });
 
+    const addedExploreIds = new Set(this.storage.getExploreChannelIds?.() || []);
+
     this.channelGrid.render({
       channels,
       activeChannelId: this.player.currentChannel?.id || null,
       playbackState: this.player.state,
       favoriteIds,
+      addedExploreIds,
       activeMode: this.activeTab,
     });
   }

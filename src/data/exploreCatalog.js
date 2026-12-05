@@ -344,4 +344,395 @@ export const EXPLORE_CHANNELS = [
       }),
     ],
   }),
+
+  // ========================
+  // MORE DOMESTIC IRIB (داخلی بیشتر)
+  // ========================
+  new TvChannel({
+    id: 'irib-tv4',
+    name: 'شبکه چهار سیما',
+    shortName: 'شبکه چهار',
+    description: 'برنامه‌های علمی، فرهنگی، هنری و مستند',
+    categoryId: 'culture',
+    origin: 'domestic',
+    logo: './assets/logos/irib-tv.svg',
+    accentColor: '#0EA5E9',
+    sources: [
+      new MediaSource({
+        url: 'https://ncdn.telewebion.ir/tv4/live/playlist.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'irib-sepehr',
+    name: 'شبکه سپهر',
+    shortName: 'شبکه سپهر',
+    description: 'پخش زنده شبکه سپهر',
+    categoryId: 'general-tv',
+    origin: 'domestic',
+    logo: './assets/logos/irib-tv.svg',
+    accentColor: '#2563EB',
+    sources: [
+      new MediaSource({
+        url: 'https://ncdn.telewebion.ir/sepehr/live/playlist.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'irib-radio-maaref',
+    name: 'رادیو معارف',
+    shortName: 'رادیو معارف',
+    description: 'برنامه‌های دینی، اخلاقی و فرهنگی',
+    categoryId: 'culture',
+    origin: 'domestic',
+    logo: './assets/logos/irib-tv.svg',
+    accentColor: '#0D9488',
+    sources: [
+      new MediaSource({
+        url: 'https://ncdn.telewebion.ir/radiomaaref/live/playlist.m3u8',
+        type: 'hls',
+        label: 'پخش مستقیم رادیو (HLS)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  // ========================
+  // MORE PERSIAN CINEMA & RADIO (فیلم و رادیوی فارسی)
+  // ========================
+  new TvChannel({
+    id: 'persiana-4k',
+    name: 'پرشیانا ۴K',
+    shortName: 'پرشیانا ۴K',
+    description: 'پخش باکیفیت فیلم و سرگرمی فارسی',
+    categoryId: 'cinema',
+    origin: 'international',
+    logo: './assets/logos/cinema.svg',
+    accentColor: '#8B5CF6',
+    sources: [
+      new MediaSource({
+        url: 'https://4kuhls.persiana.live/hls/stream.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HD)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'cafe-film-tv',
+    name: 'کافه فیلم',
+    shortName: 'کافه فیلم',
+    description: 'پخش زنده فیلم‌های سینمایی فارسی',
+    categoryId: 'cinema',
+    origin: 'international',
+    logo: './assets/logos/cinema.svg',
+    accentColor: '#EC4899',
+    sources: [
+      new MediaSource({
+        url: 'https://cafefhls.wns.live/hls/stream.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'radio-meher',
+    name: 'رادیو مهر',
+    shortName: 'رادیو مهر',
+    description: 'موسیقی و ترانه‌های فارسی و دری',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/persian-music.svg',
+    accentColor: '#D97706',
+    sources: [
+      new MediaSource({
+        url: 'https://streams.radio.co/s08eb94fbc/listen',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'radio-yar-la',
+    name: 'رادیو یار (لس‌آنجلس)',
+    shortName: 'رادیو یار',
+    description: 'پخش زنده موسیقی و برنامه‌های فارسی',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/persian-music.svg',
+    accentColor: '#EA580C',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.zeno.fm/oyb5oh6ne3tuv',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'radio-yar-plus',
+    name: 'رادیو یار پلاس',
+    shortName: 'یار پلاس',
+    description: 'ترانه‌های خاطره‌انگیز و موسیقی فارسی',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/persian-classic.svg',
+    accentColor: '#B45309',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.zeno.fm/yxemzpoaocavv',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  // ========================
+  // MORE INTERNATIONAL TV (تلویزیون بین‌المللی)
+  // ========================
+  new TvChannel({
+    id: 'trt-world-tv',
+    name: 'TRT World (اخبار جهان)',
+    shortName: 'TRT World',
+    description: 'اخبار بین‌المللی ۲۴ ساعته به زبان انگلیسی',
+    categoryId: 'world-news',
+    origin: 'international',
+    logo: './assets/logos/world-news.svg',
+    accentColor: '#0284C7',
+    language: 'en',
+    sources: [
+      new MediaSource({
+        url: 'https://tv-trtworld.medya.trt.com.tr/master.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HD)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'al-jazeera-arabic',
+    name: 'الجزیره عربی',
+    shortName: 'الجزیره',
+    description: 'اخبار زنده جهان و خاورمیانه (عربی)',
+    categoryId: 'world-news',
+    origin: 'international',
+    logo: './assets/logos/world-news.svg',
+    accentColor: '#D97706',
+    language: 'ar',
+    sources: [
+      new MediaSource({
+        url: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HD)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'trt-arabi-tv',
+    name: 'TRT عربی',
+    shortName: 'TRT عربی',
+    description: 'اخبار و گزارش‌های منطقه (عربی)',
+    categoryId: 'world-news',
+    origin: 'international',
+    logo: './assets/logos/world-news.svg',
+    accentColor: '#DC2626',
+    language: 'ar',
+    sources: [
+      new MediaSource({
+        url: 'https://tv-trtarabi.medya.trt.com.tr/master.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HD)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'redbull-tv',
+    name: 'Red Bull TV (ورزش و هیجان)',
+    shortName: 'Red Bull TV',
+    description: 'مسابقات ورزشی، ماجراجویی و مستندهای ورزشی',
+    categoryId: 'sports',
+    origin: 'international',
+    logo: './assets/logos/persiana-sports.svg',
+    accentColor: '#E11D48',
+    language: 'en',
+    sources: [
+      new MediaSource({
+        url: 'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HD)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  // ========================
+  // MORE INTERNATIONAL, TURKISH & AZERI RADIO
+  // ========================
+  new RadioChannel({
+    id: 'radio-swiss-classic',
+    name: 'رادیو کلاسیک سوئیس',
+    shortName: 'کلاسیک سوئیس',
+    description: 'موسیقی کلاسیک آرامش‌بخش ۲۴ ساعته بدون تبلیغ',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/intl-radio.svg',
+    accentColor: '#6366F1',
+    language: 'de',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.srg-ssr.ch/m/rsc_de/mp3_128',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'radio-swiss-pop',
+    name: 'رادیو پاپ سوئیس',
+    shortName: 'پاپ سوئیس',
+    description: 'موسیقی پاپ بین‌المللی بدون تبلیغ',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/intl-radio.svg',
+    accentColor: '#EC4899',
+    language: 'en',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.srg-ssr.ch/m/rsp/mp3_128',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'trt-fm-radio',
+    name: 'رادیو TRT FM (ترکی)',
+    shortName: 'TRT FM',
+    description: 'موسیقی محبوب و ترانه‌های ترکی',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/turkish-music.svg',
+    accentColor: '#DC2626',
+    language: 'tr',
+    sources: [
+      new MediaSource({
+        url: 'https://rd-trtfm.medya.trt.com.tr/master_128.m3u8',
+        type: 'hls',
+        label: 'پخش مستقیم رادیو (HLS)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'trt-radyo1',
+    name: 'رادیو TRT 1 (اخبار و فرهنگ ترکی)',
+    shortName: 'TRT 1',
+    description: 'برنامه‌های فرهنگی، خبری و گفتگو (ترکی)',
+    categoryId: 'world-news',
+    origin: 'international',
+    logo: './assets/logos/turkish-music.svg',
+    accentColor: '#B91C1C',
+    language: 'tr',
+    sources: [
+      new MediaSource({
+        url: 'https://rd-trtradyo1.medya.trt.com.tr/master_128.m3u8',
+        type: 'hls',
+        label: 'پخش مستقیم رادیو (HLS)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'trt-radyo3',
+    name: 'رادیو TRT 3 (کلاسیک و جاز)',
+    shortName: 'TRT 3',
+    description: 'موسیقی کلاسیک و جاز از رادیو دولتی ترکیه',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/turkish-music.svg',
+    accentColor: '#991B1B',
+    language: 'tr',
+    sources: [
+      new MediaSource({
+        url: 'https://rd-trtradyo3.medya.trt.com.tr/master_128.m3u8',
+        type: 'hls',
+        label: 'پخش مستقیم رادیو (HLS)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'azeri-enerji-fm',
+    name: 'رادیو انرژی باکو (آذربایجانی)',
+    shortName: 'انرژی باکو',
+    description: 'پخش زنده موسیقی از باکو (آذربایجان)',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/azeri-music.svg',
+    accentColor: '#0284C7',
+    language: 'az',
+    sources: [
+      new MediaSource({
+        url: 'https://icecast.livetv.az/antennfm',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'hyevibes-radio',
+    name: 'رادیو موسیقی ملل (HyeVibes)',
+    shortName: 'موسیقی ملل',
+    description: 'موسیقی فولک، سنتی و ملل منطقه',
+    categoryId: 'traditional-music',
+    origin: 'international',
+    logo: './assets/logos/intl-radio.svg',
+    accentColor: '#7C3AED',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.hyevibes.com/listen/hyevibes/radio.mp3',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
 ];

@@ -812,6 +812,41 @@ button:active {
   color: var(--text-secondary);
 }
 
+.channel-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.channel-remove-btn {
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 2px solid var(--danger);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.explore-card-actions {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: var(--space-xs);
+}
+
+.explore-play-btn {
+  min-height: var(--tap-min);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: #0284c7;
+  color: #ffffff;
+  border: 2px solid #7dd3fc;
+  font-size: var(--text-base);
+  font-weight: 800;
+}
+
 .explore-toggle-btn {
   width: 100%;
   min-height: var(--tap-min);

@@ -7,11 +7,13 @@ export class ChannelGridView {
    * @param {Object} handlers
    * @param {(channelId: string) => void} handlers.onSelectChannel
    * @param {(channelId: string) => void} handlers.onToggleFavorite
+   * @param {(channelId: string) => void} [handlers.onRemoveExploreChannel]
    */
-  constructor(mountEl, { onSelectChannel, onToggleFavorite }) {
+  constructor(mountEl, { onSelectChannel, onToggleFavorite, onRemoveExploreChannel }) {
     this.mountEl = mountEl;
     this.onSelectChannel = onSelectChannel;
     this.onToggleFavorite = onToggleFavorite;
+    this.onRemoveExploreChannel = onRemoveExploreChannel;
   }
 
   /**
@@ -20,9 +22,10 @@ export class ChannelGridView {
    * @param {string|null} params.activeChannelId
    * @param {string} params.playbackState - 'idle'|'loading'|'playing'|'paused'|'error'
    * @param {Set<string>} params.favoriteIds
+   * @param {Set<string>} [params.addedExploreIds]
    * @param {string} params.activeMode
    */
-  render({ channels = [], activeChannelId = null, playbackState = 'idle', favoriteIds = new Set(), activeMode = 'all' }) {
+  render({ channels = [], activeChannelId = null, playbackState = 'idle', favoriteIds = new Set(), addedExploreIds = new Set(), activeMode = 'all' }) {
     if (!channels.length) {
       const emptyMsg =
         activeMode === 'favorites'
@@ -86,17 +89,33 @@ export class ChannelGridView {
                     </div>
                   </div>
                 </button>
-                <button
-                  type="button"
-                  class="channel-fav-btn"
-                  data-action="favorite"
-                  data-id="${ch.id}"
-                  aria-pressed="${isFav ? 'true' : 'false'}"
-                  aria-label="${isFav ? `حذف ${ch.name} از علاقه‌مندی‌ها` : `افزودن ${ch.name} به علاقه‌مندی‌ها`}"
-                  title="${isFav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}"
-                >
-                  ${isFav ? '★' : '☆'}
-                </button>
+                <div class="channel-card-actions">
+                  <button
+                    type="button"
+                    class="channel-fav-btn"
+                    data-action="favorite"
+                    data-id="${ch.id}"
+                    aria-pressed="${isFav ? 'true' : 'false'}"
+                    aria-label="${isFav ? `حذف ${ch.name} از علاقه‌مندی‌ها` : `افزودن ${ch.name} به علاقه‌مندی‌ها`}"
+                    title="${isFav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}"
+                  >
+                    ${isFav ? '★' : '☆'}
+                  </button>
+                  ${
+                    addedExploreIds.has(ch.id)
+                      ? `<button
+                          type="button"
+                          class="channel-remove-btn"
+                          data-action="remove-explore"
+                          data-id="${ch.id}"
+                          aria-label="حذف ${ch.name} از صفحه اصلی"
+                          title="حذف از صفحه اصلی"
+                        >
+                          ✕ حذف
+                        </button>`
+                      : ''
+                  }
+                </div>
               </article>
             `;
           })
@@ -114,6 +133,13 @@ export class ChannelGridView {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.onToggleFavorite(btn.getAttribute('data-id'));
+      });
+    });
+
+    this.mountEl.querySelectorAll('[data-action="remove-explore"]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.onRemoveExploreChannel?.(btn.getAttribute('data-id'));
       });
     });
   }

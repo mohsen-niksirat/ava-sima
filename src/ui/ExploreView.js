@@ -10,14 +10,16 @@ export class ExploreView {
    * @param {() => Array<Object>} handlers.onGetCategories
    * @param {(channelId: string) => boolean} handlers.onIsAdded
    * @param {(channelId: string) => boolean} handlers.onToggleChannel
+   * @param {(channel: Object) => void} handlers.onPlayChannel
    * @param {() => void} handlers.onClose
    */
-  constructor(mountEl, { onQueryChannels, onGetCategories, onIsAdded, onToggleChannel, onClose }) {
+  constructor(mountEl, { onQueryChannels, onGetCategories, onIsAdded, onToggleChannel, onPlayChannel, onClose }) {
     this.mountEl = mountEl;
     this.onQueryChannels = onQueryChannels;
     this.onGetCategories = onGetCategories;
     this.onIsAdded = onIsAdded;
     this.onToggleChannel = onToggleChannel;
+    this.onPlayChannel = onPlayChannel;
     this.onClose = onClose;
 
     this._isOpen = false;
@@ -208,17 +210,36 @@ export class ExploreView {
                 </div>
               </div>
             </div>
-            <button
-              type="button"
-              class="explore-toggle-btn${isAdded ? ' explore-toggle-btn--added' : ''}"
-              data-toggle-id="${ch.id}"
-            >
-              ${isAdded ? '✓ در صفحه اصلی (حذف)' : '+ افزودن به صفحه اصلی'}
-            </button>
+            <div class="explore-card-actions">
+              <button
+                type="button"
+                class="explore-play-btn"
+                data-play-id="${ch.id}"
+                aria-label="پخش ${ch.name}"
+              >
+                ▶️ پخش
+              </button>
+              <button
+                type="button"
+                class="explore-toggle-btn${isAdded ? ' explore-toggle-btn--added' : ''}"
+                data-toggle-id="${ch.id}"
+              >
+                ${isAdded ? '✓ در صفحه اصلی (حذف)' : '+ افزودن به صفحه اصلی'}
+              </button>
+            </div>
           </article>
         `;
       })
       .join('');
+
+    const channelMap = new Map(channels.map((c) => [c.id, c]));
+
+    listEl.querySelectorAll('[data-play-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ch = channelMap.get(btn.getAttribute('data-play-id'));
+        if (ch) this.onPlayChannel?.(ch);
+      });
+    });
 
     listEl.querySelectorAll('[data-toggle-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
