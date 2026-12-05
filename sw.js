@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ava-sima-v4';
+const CACHE_NAME = 'ava-sima-v5';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -19,6 +19,10 @@ const APP_SHELL_ASSETS = [
   './assets/logos/radio-zamaneh.svg',
   './assets/logos/traditional-music.svg',
   './assets/logos/persiana-music.svg',
+  './assets/logos/persian-music.svg',
+  './assets/logos/persian-classic.svg',
+  './assets/logos/azeri-music.svg',
+  './assets/logos/turkish-music.svg',
   './assets/logos/irib-varzesh.svg',
   './assets/logos/irib-tv3.svg',
   './assets/logos/persiana-sports.svg',

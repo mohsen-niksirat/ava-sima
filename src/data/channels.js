@@ -418,6 +418,177 @@ export const DEFAULT_CHANNELS = [
     ],
   }),
 
+  new RadioChannel({
+    id: 'radio-navahang',
+    name: 'رادیو نواهنگ',
+    shortName: 'رادیو نواهنگ',
+    description: 'پخش زنده موسیقی و ترانه‌های فارسی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/persian-music.svg',
+    accentColor: '#D97706',
+    sources: [
+      new MediaSource({
+        url: 'https://navairan.com/;stream.nsv',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://hls.navahang.live/hls/stream.m3u8',
+        type: 'hls',
+        label: 'منبع جایگزین (HLS)',
+        isFallback: true,
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'radio-faaz',
+    name: 'رادیو فاز',
+    shortName: 'رادیو فاز',
+    description: 'پخش زنده ترانه‌های محبوب فارسی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/persian-music.svg',
+    accentColor: '#EA580C',
+    sources: [
+      new MediaSource({
+        url: 'https://free.rcast.net/230792',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'radio-hamrah',
+    name: 'رادیو همراه',
+    shortName: 'رادیو همراه',
+    description: 'موسیقی و برنامه‌های زنده فارسی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/persian-classic.svg',
+    accentColor: '#B45309',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.zenolive.com/gxdq0awu30duv.aac',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'persian-vibe-radio',
+    name: 'رادیو آرامش فارسی',
+    shortName: 'آرامش فارسی',
+    description: 'موسیقی ملایم و شنیدنی فارسی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/persian-classic.svg',
+    accentColor: '#92400E',
+    sources: [
+      new MediaSource({
+        url: 'https://radio.aydayazdani.com/stream',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  // Azerbaijani Music Radios (موسیقی آذربایجانی)
+  new RadioChannel({
+    id: 'azeri-yurd-fm',
+    name: 'رادیو یورد (آذربایجانی)',
+    shortName: 'رادیو یورد',
+    description: 'موسیقی محلی و اصیل آذربایجانی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/azeri-music.svg',
+    accentColor: '#0284C7',
+    sources: [
+      new MediaSource({
+        url: 'https://icecast.livetv.az/yurdfm',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'azeri-dalga-fm',
+    name: 'رادیو دالغا (آذربایجانی)',
+    shortName: 'رادیو دالغا',
+    description: 'ترانه‌های آذربایجانی و نوستالژی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/azeri-music.svg',
+    accentColor: '#0369A1',
+    sources: [
+      new MediaSource({
+        url: 'https://live.dinle.az/dalgafm',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'azeri-media-classic',
+    name: 'رادیو کلاسیک آذربایجان',
+    shortName: 'کلاسیک آذربایجان',
+    description: 'موسیقی کلاسیک و آرام آذربایجانی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/azeri-music.svg',
+    accentColor: '#0EA5E9',
+    sources: [
+      new MediaSource({
+        url: 'https://icecast.livetv.az/mediafm',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  // Turkish Music Radios (موسیقی ترکی)
+  new RadioChannel({
+    id: 'trt-turku',
+    name: 'رادیو TRT تورکو (ترکی)',
+    shortName: 'TRT تورکو',
+    description: 'موسیقی محلی و فولکلور ترکی (رسمی TRT)',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/turkish-music.svg',
+    accentColor: '#DC2626',
+    sources: [
+      new MediaSource({
+        url: 'https://rd-trtturku.medya.trt.com.tr/master_128.m3u8',
+        type: 'hls',
+        label: 'پخش مستقیم رادیو (HLS)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'trt-nagme',
+    name: 'رادیو TRT نغمه (ترکی)',
+    shortName: 'TRT نغمه',
+    description: 'موسیقی سنتی و کلاسیک ترکی (رسمی TRT)',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/turkish-music.svg',
+    accentColor: '#B91C1C',
+    sources: [
+      new MediaSource({
+        url: 'https://rd-trtnagme.medya.trt.com.tr/master_128.m3u8',
+        type: 'hls',
+        label: 'پخش مستقیم رادیو (HLS)',
+        corsSupported: true,
+      }),
+    ],
+  }),
+
   // ========================
   // SPORTS (ورزشی)
   // ========================

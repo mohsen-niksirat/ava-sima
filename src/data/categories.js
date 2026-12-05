@@ -14,10 +14,10 @@ export const DEFAULT_CATEGORIES = [
   }),
   new Category({
     id: 'traditional-music',
-    name: 'موسیقی سنتی',
+    name: 'موسیقی و ترانه',
     icon: '🎵',
     order: 2,
-    description: 'رادیوهای ۲۴ ساعته موسیقی اصیل و سنتی ایرانی',
+    description: 'رادیوهای ۲۴ ساعته موسیقی سنتی، کلاسیک ایرانی، آذربایجانی و ترکی',
   }),
   new Category({
     id: 'sports',

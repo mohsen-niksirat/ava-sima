@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Equalizer / music wave bars -->
+  <rect x="30" y="46" width="10" height="24" rx="5" fill="#FEF08A"/>
+  <rect x="46" y="30" width="10" height="40" rx="5" fill="#FFFFFF"/>
+  <rect x="62" y="22" width="10" height="48" rx="5" fill="#FEF08A"/>
+  <rect x="78" y="34" width="10" height="36" rx="5" fill="#FFFFFF"/>
+  <rect x="94" y="46" width="10" height="24" rx="5" fill="#FEF08A"/>
+  <text x="64" y="106" text-anchor="middle" fill="#FFFFFF" font-family="Vazirmatn, Tahoma, sans-serif" font-size="22" font-weight="900">ترانه فارسی</text>
+</svg>
