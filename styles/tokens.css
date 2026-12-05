@@ -1,0 +1,114 @@
+/* Design Tokens — High-contrast, Senior-friendly Persian RTL */
+
+:root {
+  --font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Typography scale — Large (default) */
+  --text-base: 1.125rem;     /* 18px */
+  --text-sm: 1rem;           /* 16px */
+  --text-lg: 1.35rem;        /* 21.6px */
+  --text-xl: 1.6rem;         /* 25.6px */
+  --line-height: 1.65;
+
+  /* Tap targets & spacing */
+  --tap-min: 64px;
+  --tap-lg: 76px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 22px;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.14);
+  --shadow-bar: 0 -6px 24px rgba(0, 0, 0, 0.2);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+}
+
+/* Extra-large font mode («خیلی بزرگ») */
+:root[data-font-size="xlarge"] {
+  --text-base: 1.375rem;     /* 22px */
+  --text-sm: 1.15rem;        /* 18.4px */
+  --text-lg: 1.6rem;         /* 25.6px */
+  --text-xl: 1.9rem;         /* 30.4px */
+  --tap-min: 72px;
+  --tap-lg: 84px;
+}
+
+/* High-Contrast Light Theme (default) */
+:root[data-theme="light"] {
+  --bg-page: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #e2e8f0;
+  --bg-header: #0f172a;
+  --text-header: #ffffff;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-inverse: #ffffff;
+
+  --border-color: #94a3b8;
+  --border-strong: #475569;
+
+  --accent: #0369a1;
+  --accent-hover: #075985;
+  --accent-soft: #e0f2fe;
+
+  --playing-bg: #ecfdf5;
+  --playing-border: #047857;
+  --playing-text: #065f46;
+
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --star-active: #d97706;
+
+  --player-bg: #0f172a;
+  --player-text: #ffffff;
+  --player-btn-bg: #1e293b;
+  --player-btn-border: #475569;
+}
+
+/* High-Contrast Dark Theme */
+:root[data-theme="dark"] {
+  --bg-page: #090d16;
+  --bg-surface: #131c2e;
+  --bg-surface-alt: #1e293b;
+  --bg-header: #020617;
+  --text-header: #ffffff;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-inverse: #020617;
+
+  --border-color: #475569;
+  --border-strong: #94a3b8;
+
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: #0c4a6e;
+
+  --playing-bg: #064e3b;
+  --playing-border: #34d399;
+  --playing-text: #ecfdf5;
+
+  --danger: #f87171;
+  --danger-bg: #450a0a;
+  --warning: #fbbf24;
+  --warning-bg: #451a03;
+  --star-active: #fbbf24;
+
+  --player-bg: #020617;
+  --player-text: #ffffff;
+  --player-btn-bg: #1e293b;
+  --player-btn-border: #64748b;
+}

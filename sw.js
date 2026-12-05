@@ -1,0 +1,77 @@
+const CACHE_NAME = 'ava-sima-v2';
+
+const APP_SHELL_ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './assets/icons/favicon.svg',
+  './assets/icons/icon-192.svg',
+  './assets/icons/icon-512.svg',
+  './assets/icons/icon-maskable.svg',
+];
+
+const STREAM_PATTERNS = [
+  /\.m3u8(\?|$)/i,
+  /\.ts(\?|$)/i,
+  /\.mp3(\?|$)/i,
+  /\.aac(\?|$)/i,
+  /\.ogg(\?|$)/i,
+  /\.m4s(\?|$)/i,
+  /\.mp4(\?|$)/i,
+  /youtube\.com/i,
+  /googlevideo\.com/i,
+];
+
+function isLiveStreamRequest(url) {
+  return STREAM_PATTERNS.some((pattern) => pattern.test(url));
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL_ASSETS))
+      .catch(() => {})
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = request.url;
+  // Never intercept live audio/video streams or cross-origin media
+  if (isLiveStreamRequest(url)) return;
+
+  const isSameOrigin = url.startsWith(self.location.origin);
+  if (!isSameOrigin) return;
+
+  // Network-first strategy for app shell files so updates appear immediately
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response && response.ok && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
+  );
+});
