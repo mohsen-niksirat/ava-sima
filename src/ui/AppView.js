@@ -73,6 +73,7 @@ export class AppView {
       onToggleWakeLock: () => this._handleToggleWakeLock(),
       onToggleFontSize: () => this._handleToggleFontSize(),
       onToggleTheme: () => this._handleToggleTheme(),
+      onForceUpdate: () => this._handleForceUpdate(),
       onClose: () => this.settings.close(),
     });
 
@@ -244,6 +245,15 @@ export class AppView {
     }
     this.toast.show(next ? 'بیدار نگه داشتن صفحه روشن شد ☀️' : 'بیدار نگه داشتن صفحه خاموش شد 🌙');
     this._renderSettingsIfOpen();
+  }
+
+  async _handleForceUpdate() {
+    this.toast.show('در حال دریافت آخرین نسخه برنامه... 🔄', 'info', 4000);
+    if (this.pwa.forceUpdate) {
+      await this.pwa.forceUpdate();
+    } else {
+      window.location.reload();
+    }
   }
 
   async _handleInstallApp() {

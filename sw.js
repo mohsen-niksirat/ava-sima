@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ava-sima-v5';
+const CACHE_NAME = 'ava-sima-v6';
 
 const APP_SHELL_ASSETS = [
   './',
@@ -46,13 +46,19 @@ function isLiveStreamRequest(url) {
   return STREAM_PATTERNS.some((pattern) => pattern.test(url));
 }
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then((cache) => cache.addAll(APP_SHELL_ASSETS))
       .catch(() => {})
-      .then(() => self.skipWaiting())
   );
 });
 
@@ -82,9 +88,9 @@ self.addEventListener('fetch', (event) => {
   const isSameOrigin = url.startsWith(self.location.origin);
   if (!isSameOrigin) return;
 
-  // Network-first strategy for app shell files so updates appear immediately
+  // Network-first bypassing HTTP cache so PWA always gets latest deployed assets
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.ok && response.type === 'basic') {
           const clone = response.clone();

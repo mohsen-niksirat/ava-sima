@@ -1,6 +1,7 @@
 /**
- * Manages PWA lifecycle: Service Worker registration, Android install prompt,
- * standalone detection, and online/offline network status.
+ * Manages PWA lifecycle: Service Worker registration with auto-update on open,
+ * Android install prompt, standalone detection, online/offline status,
+ * and manual forceUpdate().
  *
  * Events:
  * - 'install:available' ({ canInstall: true })
@@ -17,6 +18,8 @@ export class PwaManager extends EventTarget {
     super();
     this.swPath = swPath;
     this._deferredPrompt = null;
+    this._registration = null;
+    this._reloading = false;
     this.isInstalled = this._detectStandalone();
     this.isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
     this._initialized = false;
@@ -67,34 +70,81 @@ export class PwaManager extends EventTarget {
       );
     });
 
+    // Check for SW updates every time the user opens/returns to the PWA
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        this.checkForUpdates();
+      }
+    });
+
     await this.registerServiceWorker();
   }
 
   async registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return null;
     try {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || this._reloading) return;
+        this._reloading = true;
+        window.location.reload();
+      });
+
       const registration = await navigator.serviceWorker.register(this.swPath, {
         scope: './',
+        updateViaCache: 'none',
       });
+      this._registration = registration;
+
       registration.addEventListener('updatefound', () => {
         const newWorker = registration.installing;
         if (!newWorker) return;
         newWorker.addEventListener('statechange', () => {
-          if (
-            newWorker.state === 'installed' &&
-            navigator.serviceWorker.controller
-          ) {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            newWorker.postMessage({ type: 'SKIP_WAITING' });
             this.dispatchEvent(
               new CustomEvent('sw:updated', { detail: { registration } })
             );
           }
         });
       });
+
+      // Immediately check for updates on app open
+      await this.checkForUpdates();
       return registration;
     } catch (err) {
       console.warn('[PwaManager] Service Worker registration skipped:', err);
       return null;
     }
+  }
+
+  async checkForUpdates() {
+    if (!this._registration) return;
+    try {
+      await this._registration.update();
+    } catch {
+      // Offline or transient network error
+    }
+  }
+
+  /**
+   * Clears all PWA caches, updates/unregisters the Service Worker, and reloads.
+   */
+  async forceUpdate() {
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      }
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((reg) => reg.unregister()));
+      }
+    } catch {
+      // Ignore cleanup errors and reload anyway
+    }
+    window.location.reload();
   }
 
   /** @returns {boolean} */

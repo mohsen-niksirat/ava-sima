@@ -11,14 +11,16 @@ export class SettingsView {
    * @param {() => void} handlers.onToggleWakeLock
    * @param {() => void} handlers.onToggleFontSize
    * @param {() => void} handlers.onToggleTheme
+   * @param {() => void} handlers.onForceUpdate
    * @param {() => void} handlers.onClose
    */
-  constructor(mountEl, { onSelectVideoQuality, onToggleWakeLock, onToggleFontSize, onToggleTheme, onClose }) {
+  constructor(mountEl, { onSelectVideoQuality, onToggleWakeLock, onToggleFontSize, onToggleTheme, onForceUpdate, onClose }) {
     this.mountEl = mountEl;
     this.onSelectVideoQuality = onSelectVideoQuality;
     this.onToggleWakeLock = onToggleWakeLock;
     this.onToggleFontSize = onToggleFontSize;
     this.onToggleTheme = onToggleTheme;
+    this.onForceUpdate = onForceUpdate;
     this.onClose = onClose;
 
     this._isOpen = false;
@@ -125,6 +127,17 @@ export class SettingsView {
                 </button>
               </div>
             </section>
+            <section class="settings-section">
+              <h3 class="settings-label">بروزرسانی برنامه</h3>
+              <p class="settings-hint">اگر تغییرات جدید را نمی‌بینید، دکمه زیر را بزنید تا آخرین نسخه بارگذاری شود.</p>
+              <button
+                type="button"
+                class="settings-option-btn"
+                data-action="force-update"
+              >
+                🔄 بروزرسانی برنامه
+              </button>
+            </section>
           </div>
 
           <div class="settings-footer">
@@ -157,6 +170,10 @@ export class SettingsView {
     this.mountEl
       .querySelector('[data-action="toggle-theme"]')
       ?.addEventListener('click', () => this.onToggleTheme());
+
+    this.mountEl
+      .querySelector('[data-action="force-update"]')
+      ?.addEventListener('click', () => this.onForceUpdate?.());
 
     this.mountEl
       .querySelector('[data-action="close-settings"]')
