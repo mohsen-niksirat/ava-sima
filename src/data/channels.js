@@ -339,4 +339,346 @@ export const DEFAULT_CHANNELS = [
       }),
     ],
   }),
+
+  // ========================
+  // TRADITIONAL MUSIC (موسیقی سنتی)
+  // ========================
+  new RadioChannel({
+    id: 'persian-traditional-radio',
+    name: 'رادیو موسیقی سنتی ایران',
+    shortName: 'موسیقی سنتی',
+    description: 'پخش ۲۴ ساعته موسیقی اصیل، آواز و تصنیف‌های سنتی ایرانی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/traditional-music.svg',
+    accentColor: '#B45309',
+    websiteUrl: 'https://zeno.fm/radio/radio-golha/',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.zeno.fm/3q0k3nxazjkvv',
+        type: 'audio',
+        label: 'پخش مستقیم رادیو (MP3)',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://zeno.fm/radio/radio-golha/',
+        type: 'external',
+        label: 'پخش در سایت Zeno',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'persiana-music-tv',
+    name: 'تلویزیون موسیقی پرشیانا',
+    shortName: 'پرشیانا موزیک',
+    description: 'پخش زنده تصویری موسیقی و نماهنگ‌های ایرانی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/persiana-music.svg',
+    accentColor: '#D97706',
+    websiteUrl: 'https://persianagroup.tv/',
+    sources: [
+      new MediaSource({
+        url: 'https://musichls.persiana.live/hls/stream.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://persianagroup.tv/',
+        type: 'external',
+        label: 'سایت رسمی پرشیانا',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'radio-golha',
+    name: 'رادیو گلها (آرشیو سنتی)',
+    shortName: 'رادیو گلها',
+    description: 'گنجینه برنامه‌های گلهای جاویدان، گلهای رنگارنگ و موسیقی کلاسیک ایرانی',
+    categoryId: 'traditional-music',
+    logo: './assets/logos/traditional-music.svg',
+    accentColor: '#92400E',
+    websiteUrl: 'https://www.golha.co.uk/',
+    sources: [
+      new MediaSource({
+        url: 'https://streema.com/radios/Radio_Golha',
+        type: 'external',
+        label: 'پخش آنلاین رادیو گلها',
+      }),
+      new MediaSource({
+        url: 'https://www.golha.co.uk/',
+        type: 'external',
+        label: 'آرشیو رسمی پروژه گلها',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  // ========================
+  // SPORTS (ورزشی)
+  // ========================
+  new TvChannel({
+    id: 'irib-varzesh-tv',
+    name: 'شبکه ورزش',
+    shortName: 'شبکه ورزش',
+    description: 'پخش زنده مسابقات فوتبال، والیبال، کشتی و اخبار ورزشی',
+    categoryId: 'sports',
+    logo: './assets/logos/irib-varzesh.svg',
+    accentColor: '#16A34A',
+    websiteUrl: 'https://telewebion.com/live/varzesh',
+    sources: [
+      new MediaSource({
+        url: 'https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://telewebion.com/live/varzesh',
+        type: 'external',
+        label: 'پخش در تلوبیون',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'irib-tv3-sports',
+    name: 'شبکه سه (فوتبال و ورزش)',
+    shortName: 'شبکه سه',
+    description: 'پخش زنده مسابقات فوتبال ایران و اروپا و برنامه‌های ورزشی',
+    categoryId: 'sports',
+    logo: './assets/logos/irib-tv3.svg',
+    accentColor: '#15803D',
+    websiteUrl: 'https://telewebion.com/live/tv3',
+    sources: [
+      new MediaSource({
+        url: 'https://ncdn.telewebion.ir/tv3/live/playlist.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://telewebion.com/live/tv3',
+        type: 'external',
+        label: 'پخش در تلوبیون',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'persiana-fight-tv',
+    name: 'پرشیانا ورزش',
+    shortName: 'پرشیانا ورزش',
+    description: 'پخش زنده مسابقات و برنامه‌های ورزشی پرشیانا',
+    categoryId: 'sports',
+    logo: './assets/logos/persiana-sports.svg',
+    accentColor: '#059669',
+    websiteUrl: 'https://persianagroup.tv/',
+    sources: [
+      new MediaSource({
+        url: 'https://fighthls.persiana.live/hls/stream.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://persianagroup.tv/',
+        type: 'external',
+        label: 'سایت رسمی پرشیانا',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  // ========================
+  // DOCUMENTARY (مستند)
+  // ========================
+  new TvChannel({
+    id: 'irib-mostanad-tv',
+    name: 'شبکه مستند',
+    shortName: 'شبکه مستند',
+    description: 'پخش زنده مستندهای طبیعت، تاریخ، حیات وحش و علمی',
+    categoryId: 'documentary',
+    logo: './assets/logos/irib-mostanad.svg',
+    accentColor: '#0D9488',
+    websiteUrl: 'https://telewebion.com/live/mostanad',
+    sources: [
+      new MediaSource({
+        url: 'https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://telewebion.com/live/mostanad',
+        type: 'external',
+        label: 'پخش در تلوبیون',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'persiana-docs-tv',
+    name: 'پرشیانا مستند',
+    shortName: 'پرشیانا مستند',
+    description: 'پخش زنده مستندهای علمی، فناوری و جهان با دوبله و زیرنویس فارسی',
+    categoryId: 'documentary',
+    logo: './assets/logos/persiana-docs.svg',
+    accentColor: '#0F766E',
+    websiteUrl: 'https://persianagroup.tv/',
+    sources: [
+      new MediaSource({
+        url: 'https://scihls.persiana.live/hls/stream.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://persianagroup.tv/',
+        type: 'external',
+        label: 'سایت رسمی پرشیانا',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  new TvChannel({
+    id: 'persiana-travel-tv',
+    name: 'پرشیانا سفر و طبیعت',
+    shortName: 'سفر و طبیعت',
+    description: 'مستندهای گردشگری، طبیعت و فرهنگ‌های جهان به زبان فارسی',
+    categoryId: 'documentary',
+    logo: './assets/logos/persiana-docs.svg',
+    accentColor: '#0891B2',
+    websiteUrl: 'https://persianagroup.tv/',
+    sources: [
+      new MediaSource({
+        url: 'https://ptravelhls.persiana.live/hls/stream.m3u8',
+        type: 'hls',
+        label: 'پخش زنده مستقیم (HLS)',
+        quality: 'HD',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://persianagroup.tv/',
+        type: 'external',
+        label: 'سایت رسمی پرشیانا',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  // ========================
+  // PODCASTS (پادکست خبری)
+  // ========================
+  new RadioChannel({
+    id: 'farda-podcasts',
+    name: 'پادکست‌های رادیو فردا',
+    shortName: 'پادکست فردا',
+    description: 'پادکست‌های خبری، تحلیلی و برنامه‌های ویژه رادیو فردا',
+    categoryId: 'podcasts',
+    logo: './assets/logos/radio-farda.svg',
+    accentColor: '#EA580C',
+    websiteUrl: 'https://www.radiofarda.com/podcasts',
+    sources: [
+      new MediaSource({
+        url: 'https://stream.radiojar.com/cp13r2cpn3quv',
+        type: 'audio',
+        label: 'پخش زنده صوتی (MP3)',
+        corsSupported: true,
+      }),
+      new MediaSource({
+        url: 'https://www.radiofarda.com/podcasts',
+        type: 'external',
+        label: 'آرشیو پادکست‌های رادیو فردا',
+        isFallback: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'bbc-persian-podcasts',
+    name: 'پادکست‌های بی‌بی‌سی فارسی',
+    shortName: 'پادکست بی‌بی‌سی',
+    description: 'پرگار، شصت دقیقه و پادکست‌های تحلیلی بی‌بی‌سی فارسی',
+    categoryId: 'podcasts',
+    logo: './assets/logos/bbc-persian.svg',
+    accentColor: '#B91C1C',
+    websiteUrl: 'https://www.bbc.com/persian/podcasts',
+    sources: [
+      new MediaSource({
+        url: 'https://www.bbc.com/persian/podcasts',
+        type: 'external',
+        label: 'آرشیو پادکست‌های بی‌بی‌سی',
+      }),
+      new MediaSource({
+        url: 'https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/iptv_hd_abr_v1.m3u8',
+        type: 'hls',
+        label: 'پخش زنده صوتی بی‌بی‌سی',
+        isFallback: true,
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'iran-intl-podcasts',
+    name: 'پادکست‌های ایران اینترنشنال',
+    shortName: 'پادکست ایران‌اینترنشنال',
+    description: 'پادکست‌های خبری و تحلیلی ایران اینترنشنال',
+    categoryId: 'podcasts',
+    logo: './assets/logos/iran-intl.svg',
+    accentColor: '#E11D48',
+    websiteUrl: 'https://www.iranintl.com/podcasts',
+    sources: [
+      new MediaSource({
+        url: 'https://www.iranintl.com/podcasts',
+        type: 'external',
+        label: 'آرشیو پادکست‌های ایران اینترنشنال',
+      }),
+      new MediaSource({
+        url: 'https://stream.radiojar.com/dfnrphnr5f0uv',
+        type: 'audio',
+        label: 'پخش زنده صوتی (MP3)',
+        isFallback: true,
+        corsSupported: true,
+      }),
+    ],
+  }),
+
+  new RadioChannel({
+    id: 'zamaneh-podcasts',
+    name: 'پادکست‌های رادیو زمانه',
+    shortName: 'پادکست زمانه',
+    description: 'پادکست‌های مستقل خبری، فرهنگی و اجتماعی رادیو زمانه',
+    categoryId: 'podcasts',
+    logo: './assets/logos/radio-zamaneh.svg',
+    accentColor: '#D97706',
+    websiteUrl: 'https://www.radiozamaneh.com/podcast/',
+    sources: [
+      new MediaSource({
+        url: 'https://www.radiozamaneh.com/podcast/',
+        type: 'external',
+        label: 'آرشیو پادکست‌های زمانه',
+      }),
+      new MediaSource({
+        url: 'https://www.youtube.com/@Radiozamanehplus',
+        type: 'external',
+        label: 'کانال یوتیوب رادیو زمانه',
+        isFallback: true,
+      }),
+    ],
+  }),
 ];

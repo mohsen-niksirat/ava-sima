@@ -560,6 +560,115 @@ button:active {
   border-color: #fcd34d;
 }
 
+/* ===== Settings Modal ===== */
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: rgba(2, 6, 23, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.settings-dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.settings-header {
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--bg-header);
+  color: var(--text-header);
+  border-bottom: 2px solid var(--accent);
+}
+
+.settings-title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.settings-body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.settings-label {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.settings-hint {
+  margin: 0 0 6px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.settings-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xs);
+}
+
+.settings-options--col {
+  grid-template-columns: 1fr;
+}
+
+.settings-option-btn {
+  min-height: var(--tap-min);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  font-size: var(--text-base);
+  font-weight: 800;
+  text-align: center;
+}
+
+.settings-option-btn[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--text-inverse);
+  border-color: var(--accent);
+}
+
+.settings-footer {
+  padding: var(--space-md) var(--space-lg);
+  border-top: 2px solid var(--border-color);
+}
+
+.settings-close-btn {
+  width: 100%;
+  min-height: var(--tap-lg);
+  border-radius: var(--radius-md);
+  background-color: #991b1b;
+  color: #ffffff;
+  border: 2px solid #fca5a5;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
 /* ===== Toast ===== */
 .toast-mount {
   position: fixed;

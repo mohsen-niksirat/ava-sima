@@ -5,6 +5,7 @@ import { PlayerBarView } from './PlayerBarView.js';
 import { VideoStageView } from './VideoStageView.js';
 import { ToastView } from './ToastView.js';
 import { BackGuard } from './BackGuard.js';
+import { SettingsView } from './SettingsView.js';
 
 /**
  * AppView — Top-level OOP UI coordinator that wires ChannelRegistry,
@@ -33,6 +34,7 @@ export class AppView {
     this.header = new HeaderView(document.getElementById('app-header'), {
       onToggleTheme: () => this._handleToggleTheme(),
       onToggleFontSize: () => this._handleToggleFontSize(),
+      onOpenSettings: () => this._handleOpenSettings(),
       onInstallApp: () => this._handleInstallApp(),
     });
 
@@ -66,9 +68,19 @@ export class AppView {
       onClose: () => this.player.stop(),
     });
 
+    this.settings = new SettingsView(document.getElementById('settings-mount'), {
+      onSelectVideoQuality: (q) => this._handleSelectVideoQuality(q),
+      onToggleWakeLock: () => this._handleToggleWakeLock(),
+      onToggleFontSize: () => this._handleToggleFontSize(),
+      onToggleTheme: () => this._handleToggleTheme(),
+      onClose: () => this.settings.close(),
+    });
+
     this.backGuard = new BackGuard({
       player: this.player,
       toast: this.toast,
+      isSettingsOpen: () => this.settings.isOpen,
+      onCloseSettings: () => this.settings.close(),
     });
   }
 
@@ -121,6 +133,10 @@ export class AppView {
 
     this.player.addEventListener('volume:change', () => {
       this._renderPlayerBar();
+    });
+
+    this.player.addEventListener('settings:change', () => {
+      this._renderSettingsIfOpen();
     });
 
     this.player.addEventListener('error', (e) => {
@@ -176,6 +192,7 @@ export class AppView {
     this.storage.setTheme(next);
     this._applyTheme(next);
     this._renderHeader();
+    this._renderSettingsIfOpen();
   }
 
   _handleToggleFontSize() {
@@ -184,6 +201,49 @@ export class AppView {
     this.storage.setFontScale(next);
     this._applyFontScale(next);
     this._renderHeader();
+    this._renderSettingsIfOpen();
+  }
+
+  _getSettingsState() {
+    return {
+      videoQuality: this.player.getVideoQuality?.() ?? this.storage.getVideoQuality?.() ?? 'auto',
+      wakeLockEnabled: this.storage.getWakeLockEnabled?.() ?? true,
+      fontSize: this.storage.getFontScale() || 'large',
+      theme: this.storage.getTheme() || 'light',
+    };
+  }
+
+  _handleOpenSettings() {
+    this.settings.open(this._getSettingsState());
+  }
+
+  _renderSettingsIfOpen() {
+    if (this.settings.isOpen) {
+      this.settings.render(this._getSettingsState());
+    }
+  }
+
+  _handleSelectVideoQuality(quality) {
+    if (this.player.setVideoQuality) {
+      this.player.setVideoQuality(quality);
+    } else if (this.storage.setVideoQuality) {
+      this.storage.setVideoQuality(quality);
+    }
+    const labels = { low: 'کم‌مصرف', auto: 'خودکار', high: 'کیفیت بالا' };
+    this.toast.show(`کیفیت ویدیو روی «${labels[quality] || quality}» تنظیم شد ✅`);
+    this._renderSettingsIfOpen();
+  }
+
+  _handleToggleWakeLock() {
+    const current = this.storage.getWakeLockEnabled?.() ?? true;
+    const next = !current;
+    if (this.player.setWakeLockEnabled) {
+      this.player.setWakeLockEnabled(next);
+    } else if (this.storage.setWakeLockEnabled) {
+      this.storage.setWakeLockEnabled(next);
+    }
+    this.toast.show(next ? 'بیدار نگه داشتن صفحه روشن شد ☀️' : 'بیدار نگه داشتن صفحه خاموش شد 🌙');
+    this._renderSettingsIfOpen();
   }
 
   async _handleInstallApp() {

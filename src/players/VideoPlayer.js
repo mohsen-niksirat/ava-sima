@@ -16,6 +16,32 @@ export class VideoPlayer extends BasePlayer {
     this._hls = null;
     this._retryCount = 0;
     this._maxRetries = 2;
+    /** @type {'low'|'auto'|'high'} */
+    this.videoQuality = 'auto';
+  }
+
+  /**
+   * Sets preferred HLS video quality ('low' saves mobile data, 'auto', 'high').
+   * @param {'low'|'auto'|'high'} quality
+   */
+  setVideoQuality(quality) {
+    this.videoQuality = ['low', 'auto', 'high'].includes(quality) ? quality : 'auto';
+    this._applyHlsQuality();
+  }
+
+  _applyHlsQuality() {
+    if (!this._hls) return;
+    const levels = this._hls.levels || [];
+    if (this.videoQuality === 'low') {
+      this._hls.autoLevelCapping = 0;
+      this._hls.currentLevel = 0;
+    } else if (this.videoQuality === 'high' && levels.length > 0) {
+      this._hls.autoLevelCapping = -1;
+      this._hls.currentLevel = levels.length - 1;
+    } else {
+      this._hls.autoLevelCapping = -1;
+      this._hls.currentLevel = -1;
+    }
   }
 
   /**
@@ -156,6 +182,7 @@ export class VideoPlayer extends BasePlayer {
         enableWorker: true,
         lowLatencyMode: true,
         backBufferLength: 30,
+        startLevel: this.videoQuality === 'low' ? 0 : -1,
       });
 
       this._hls.on(HlsLib.Events.ERROR, (_event, data) => {
@@ -188,6 +215,7 @@ export class VideoPlayer extends BasePlayer {
       this._hls.attachMedia(video);
       await new Promise((resolve, reject) => {
         this._hls.once(HlsLib.Events.MANIFEST_PARSED, () => {
+          this._applyHlsQuality();
           video.play().then(resolve).catch(reject);
         });
         this._hls.once(HlsLib.Events.ERROR, (_e, data) => {

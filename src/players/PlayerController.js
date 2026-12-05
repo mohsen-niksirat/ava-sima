@@ -1,18 +1,20 @@
 import { AudioPlayer } from './AudioPlayer.js';
 import { VideoPlayer } from './VideoPlayer.js';
+import { WakeLockService } from '../services/WakeLockService.js';
 
 /**
  * High-level OOP orchestrator coordinating AudioPlayer, VideoPlayer,
- * automatic source fallback, manual source switching («منبع جایگزین»),
- * and volume/last-channel persistence.
+ * WakeLockService, video quality preference, automatic source fallback,
+ * manual source switching («منبع جایگزین»), and volume/last-channel persistence.
  *
  * Events (CustomEvent with detail):
- * - 'channel:change' ({ channel, source, sourceIndex })
- * - 'state:change'   ({ state, channel, source, sourceIndex })
- * - 'source:change'  ({ channel, source, sourceIndex, reason })
- * - 'volume:change'  ({ volume, muted })
- * - 'error'          ({ message, channel, source, hasNextSource })
- * - 'external:open'  ({ url, channel, source })
+ * - 'channel:change'  ({ channel, source, sourceIndex })
+ * - 'state:change'    ({ state, channel, source, sourceIndex })
+ * - 'source:change'   ({ channel, source, sourceIndex, reason })
+ * - 'volume:change'   ({ volume, muted })
+ * - 'settings:change' ({ videoQuality, wakeLockEnabled, wakeLockActive })
+ * - 'error'           ({ message, channel, source, hasNextSource })
+ * - 'external:open'   ({ url, channel, source })
  */
 export class PlayerController extends EventTarget {
   /**
@@ -24,6 +26,7 @@ export class PlayerController extends EventTarget {
     this.storage = storage;
     this.audioPlayer = new AudioPlayer();
     this.videoPlayer = new VideoPlayer();
+    this.wakeLock = new WakeLockService();
 
     this._activePlayer = null;
     this.currentChannel = null;
@@ -35,6 +38,10 @@ export class PlayerController extends EventTarget {
     this.muted = false;
     this.audioPlayer.setVolume(initialVolume);
     this.videoPlayer.setVolume(initialVolume);
+
+    this._videoQuality = storage ? storage.getVideoQuality() : 'auto';
+    this._wakeLockEnabled = storage ? storage.getWakeLockEnabled() : true;
+    this.videoPlayer.setVideoQuality(this._videoQuality);
 
     this._bindPlayerEvents(this.audioPlayer);
     this._bindPlayerEvents(this.videoPlayer);
@@ -69,10 +76,18 @@ export class PlayerController extends EventTarget {
   _bindPlayerEvents(player) {
     player.addEventListener('statechange', (event) => {
       if (player !== this._activePlayer) return;
+      const nextState = event.detail.state;
+      if (nextState === 'playing') {
+        if (this._wakeLockEnabled) {
+          this.wakeLock.acquire();
+        }
+      } else if (nextState === 'paused' || nextState === 'idle' || nextState === 'error') {
+        this.wakeLock.release();
+      }
       this.dispatchEvent(
         new CustomEvent('state:change', {
           detail: {
-            state: event.detail.state,
+            state: nextState,
             channel: this.currentChannel,
             source: this.currentSource,
             sourceIndex: this.currentSourceIndex,
@@ -231,6 +246,7 @@ export class PlayerController extends EventTarget {
   }
 
   stop() {
+    this.wakeLock.release();
     this.audioPlayer.stop();
     this.videoPlayer.stop();
     this._activePlayer = null;
@@ -284,5 +300,57 @@ export class PlayerController extends EventTarget {
 
   async toggleFullscreen() {
     await this.videoPlayer.toggleFullscreen();
+  }
+
+  /** @returns {'low'|'auto'|'high'} */
+  getVideoQuality() {
+    return this._videoQuality;
+  }
+
+  /** @param {'low'|'auto'|'high'} quality */
+  setVideoQuality(quality) {
+    const valid = ['low', 'auto', 'high'].includes(quality) ? quality : 'auto';
+    this._videoQuality = valid;
+    this.videoPlayer.setVideoQuality(valid);
+    if (this.storage) {
+      this.storage.setVideoQuality(valid);
+    }
+    this._emitSettingsChange();
+  }
+
+  /** @returns {boolean} */
+  isWakeLockEnabled() {
+    return this._wakeLockEnabled;
+  }
+
+  /** @returns {boolean} */
+  isWakeLockSupported() {
+    return this.wakeLock.isSupported;
+  }
+
+  /** @param {boolean} enabled */
+  setWakeLockEnabled(enabled) {
+    this._wakeLockEnabled = Boolean(enabled);
+    if (this.storage) {
+      this.storage.setWakeLockEnabled(this._wakeLockEnabled);
+    }
+    if (this._wakeLockEnabled && this.isPlaying) {
+      this.wakeLock.acquire();
+    } else if (!this._wakeLockEnabled) {
+      this.wakeLock.release();
+    }
+    this._emitSettingsChange();
+  }
+
+  _emitSettingsChange() {
+    this.dispatchEvent(
+      new CustomEvent('settings:change', {
+        detail: {
+          videoQuality: this._videoQuality,
+          wakeLockEnabled: this._wakeLockEnabled,
+          wakeLockActive: this.wakeLock.isActive,
+        },
+      })
+    );
   }
 }

@@ -7,12 +7,14 @@ export class HeaderView {
    * @param {Object} handlers
    * @param {() => void} handlers.onToggleTheme
    * @param {() => void} handlers.onToggleFontSize
+   * @param {() => void} handlers.onOpenSettings
    * @param {() => void} handlers.onInstallApp
    */
-  constructor(mountEl, { onToggleTheme, onToggleFontSize, onInstallApp }) {
+  constructor(mountEl, { onToggleTheme, onToggleFontSize, onOpenSettings, onInstallApp }) {
     this.mountEl = mountEl;
     this.onToggleTheme = onToggleTheme;
     this.onToggleFontSize = onToggleFontSize;
+    this.onOpenSettings = onOpenSettings;
     this.onInstallApp = onInstallApp;
 
     this.state = {
@@ -50,6 +52,9 @@ export class HeaderView {
         </div>
       </div>
       <div class="header-controls">
+        <button type="button" class="header-btn" data-action="open-settings" aria-label="باز کردن تنظیمات">
+          ⚙️ تنظیمات
+        </button>
         <button type="button" class="header-btn" data-action="toggle-theme" aria-label="تغییر حالت روشن یا شب">
           ${themeLabel}
         </button>
@@ -65,6 +70,10 @@ export class HeaderView {
         }
       </div>
     `;
+
+    this.mountEl
+      .querySelector('[data-action="open-settings"]')
+      ?.addEventListener('click', () => this.onOpenSettings?.());
 
     this.mountEl
       .querySelector('[data-action="toggle-theme"]')

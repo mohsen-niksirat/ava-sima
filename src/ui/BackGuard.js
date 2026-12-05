@@ -10,11 +10,15 @@ export class BackGuard {
    * @param {Object} deps
    * @param {import('../players/PlayerController.js').PlayerController} deps.player
    * @param {import('./ToastView.js').ToastView} deps.toast
+   * @param {() => boolean} [deps.isSettingsOpen]
+   * @param {() => void} [deps.onCloseSettings]
    * @param {number} [deps.exitWindowMs=2500]
    */
-  constructor({ player, toast, exitWindowMs = 2500 }) {
+  constructor({ player, toast, isSettingsOpen, onCloseSettings, exitWindowMs = 2500 }) {
     this.player = player;
     this.toast = toast;
+    this.isSettingsOpen = isSettingsOpen;
+    this.onCloseSettings = onCloseSettings;
     this.exitWindowMs = exitWindowMs;
 
     this._lastBackAt = 0;
@@ -51,6 +55,13 @@ export class BackGuard {
       } else if (document.webkitExitFullscreen) {
         document.webkitExitFullscreen();
       }
+      this._pushGuard();
+      return;
+    }
+
+    // 1.5. If Settings modal is open, close it first
+    if (this.isSettingsOpen?.()) {
+      this.onCloseSettings?.();
       this._pushGuard();
       return;
     }

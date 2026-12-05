@@ -148,4 +148,27 @@ export class StorageService {
   setActiveCategory(categoryId) {
     this._set('active_category', categoryId || 'all');
   }
+
+  /** @returns {'low'|'auto'|'high'} */
+  getVideoQuality() {
+    const q = this._get('video_quality', 'auto');
+    return ['low', 'auto', 'high'].includes(q) ? q : 'auto';
+  }
+
+  /** @param {'low'|'auto'|'high'} quality */
+  setVideoQuality(quality) {
+    const valid = ['low', 'auto', 'high'].includes(quality) ? quality : 'auto';
+    this._set('video_quality', valid);
+  }
+
+  /** @returns {boolean} */
+  getWakeLockEnabled() {
+    const enabled = this._get('wake_lock_enabled', true);
+    return enabled !== false;
+  }
+
+  /** @param {boolean} enabled */
+  setWakeLockEnabled(enabled) {
+    this._set('wake_lock_enabled', Boolean(enabled));
+  }
 }
