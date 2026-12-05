@@ -84,29 +84,31 @@ export class PlayerBarView {
 
           <button
             type="button"
-            class="player-btn"
-            data-action="vol-down"
-            aria-label="کم کردن صدا"
-          >
-            🔉 کمتر
-          </button>
-
-          <button
-            type="button"
-            class="player-btn"
-            data-action="vol-up"
-            aria-label="زیاد کردن صدا"
-          >
-            🔊 بیشتر
-          </button>
-
-          <button
-            type="button"
             class="player-btn player-btn--close"
             data-action="close-player"
             aria-label="بستن پخش‌کننده"
           >
             ✕ بستن
+          </button>
+
+          <button
+            type="button"
+            class="player-btn player-btn--vol"
+            data-action="vol-up"
+            aria-label="زیاد کردن صدا"
+          >
+            <span class="vol-icon" aria-hidden="true">🔊</span>
+            <span class="vol-sign" aria-hidden="true">+</span>
+          </button>
+
+          <button
+            type="button"
+            class="player-btn player-btn--vol"
+            data-action="vol-down"
+            aria-label="کم کردن صدا"
+          >
+            <span class="vol-icon" aria-hidden="true">🔉</span>
+            <span class="vol-sign" aria-hidden="true">−</span>
           </button>
 
           ${

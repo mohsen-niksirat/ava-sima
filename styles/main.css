@@ -533,6 +533,21 @@ button:active {
   border-color: #fca5a5;
 }
 
+.player-btn--vol {
+  gap: 10px;
+}
+
+.vol-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.vol-sign {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
 .player-btn {
   min-height: var(--tap-lg);
   padding: 10px 14px;
